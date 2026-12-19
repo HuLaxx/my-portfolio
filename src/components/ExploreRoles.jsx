@@ -65,7 +65,7 @@ export const ExploreRoles = () => {
                             <RevealOnScroll key={role.id} delay={index * 100}>
                                 <Link href={role.href} className="group relative block w-full">
                                     {/* Unified Card Style (from ExploreRoles original) */}
-                                    <div className="relative w-full p-5 sm:p-8 md:p-8 xl:p-10 rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-[var(--card)]/30 backdrop-blur-sm overflow-hidden transition-all duration-700 hover:bg-[var(--card-hover-tint)] hover:border-[var(--accent)] hover:translate-y-[-4px] hover:shadow-2xl">
+                                    <div className="relative w-full p-5 sm:p-8 md:p-8 xl:p-10 rounded-2xl sm:rounded-3xl border border-[var(--border)] reading-glass overflow-hidden transition-all duration-700 hover:bg-[var(--card-hover-tint)] hover:border-[var(--accent)] hover:translate-y-[-4px] hover:shadow-2xl">
 
                                         {/* Glassy gradient hover overlay - Fade in/out */}
                                         <div
@@ -98,7 +98,7 @@ export const ExploreRoles = () => {
                                         </div>
 
                                         <div className="relative z-10 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
-                                            <div className="col-span-1 md:col-span-2 font-mono text-xl sm:text-2xl font-bold uppercase tracking-[0.22em] text-[var(--accent-dark)] opacity-80 group-hover:text-[var(--text-hover)] transition-colors duration-500">
+                                            <div className="col-span-1 md:col-span-2 font-mono text-xl sm:text-2xl font-bold uppercase tracking-[0.22em] text-[var(--label)] group-hover:text-[var(--text-hover)] transition-colors duration-500">
                                                 {role.index}
                                             </div>
                                             <div className="col-span-1 md:col-span-2 mt-3 sm:mt-4 space-y-2">

@@ -48,7 +48,7 @@ export default async function CompanyPage({ params }) {
                         </Link>
 
                         <div className="flex flex-col gap-4">
-                            <span className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+                            <span className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-[var(--label)]">
                                 {company.period}
                             </span>
                             <h1 className="display-heading text-[clamp(2.4rem,9vw,3.75rem)] md:text-[clamp(3.5rem,5.6vw,6rem)] 2xl:text-9xl break-words font-bold text-[var(--foreground)] tracking-tighter">

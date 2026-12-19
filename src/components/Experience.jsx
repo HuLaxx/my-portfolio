@@ -43,7 +43,7 @@ export const Experience = ({ experience }) => {
                             const { type, icon } = getRoleWatermark(job.role);
 
                             const CardContent = () => (
-                                <div className="group relative h-full min-h-[240px] sm:min-h-[280px] md:min-h-[320px] p-5 sm:p-8 md:p-8 xl:p-10 rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-[var(--card)]/30 backdrop-blur-sm overflow-hidden transition-all duration-700 hover:shadow-2xl hover:translate-y-[-4px] hover:bg-[var(--card-hover-tint)] hover:border-[var(--accent)] flex flex-col justify-between">
+                                <div className="group relative h-full min-h-[240px] sm:min-h-[280px] md:min-h-[320px] p-5 sm:p-8 md:p-8 xl:p-10 rounded-2xl sm:rounded-3xl border border-[var(--border)] reading-glass overflow-hidden transition-all duration-700 hover:shadow-2xl hover:translate-y-[-4px] hover:bg-[var(--card-hover-tint)] hover:border-[var(--accent)] flex flex-col justify-between">
 
                                     {/* Hover Gradient Overlay */}
                                     <div
@@ -63,7 +63,7 @@ export const Experience = ({ experience }) => {
 
                                     <div className="relative z-10 flex flex-col gap-6 h-full">
                                         <div className="flex flex-col gap-1 sm:gap-2">
-                                            <span className="font-mono text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-[var(--accent-dark)] opacity-80 group-hover:text-[var(--text-hover)] transition-colors duration-500">
+                                            <span className="font-mono text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-[var(--label)] group-hover:text-[var(--text-hover)] transition-colors duration-500">
                                                 {job.period}
                                             </span>
                                             <h3 className="display-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--text-hover)] transition-colors duration-500">

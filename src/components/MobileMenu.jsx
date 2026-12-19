@@ -98,7 +98,7 @@ export const MobileMenu = ({ isOpen, onClose }) => {
                                 className="group relative flex min-h-[50px] min-w-0 flex-col justify-between overflow-hidden rounded-lg border border-[var(--border)]/20 bg-[var(--accent)]/10 px-2 py-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                             >
                                 <span className="flex items-center justify-between gap-1">
-                                    <Icon className="h-4 w-4 shrink-0 text-[var(--accent-dark)]" aria-hidden="true" />
+                                    <Icon className="h-4 w-4 shrink-0 text-[var(--label)]" aria-hidden="true" />
                                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                                 </span>
                                 <span className="min-w-0">
@@ -114,7 +114,7 @@ export const MobileMenu = ({ isOpen, onClose }) => {
 
                 <section className="border-t border-[var(--border)]/15 px-3 pb-1.5 pt-1.5 sm:px-5" aria-labelledby="mobile-roles-heading">
                     <div className="mb-2 flex items-center gap-2">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent-dark)]">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--label)]">
                             <Sparkles className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <div>
@@ -130,7 +130,7 @@ export const MobileMenu = ({ isOpen, onClose }) => {
                                 onClick={onClose}
                                 className="group flex min-h-[40px] min-w-0 items-center gap-1.5 rounded-lg border border-[var(--border)]/20 bg-[var(--card)]/60 px-2 py-1 transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                             >
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--accent)]/15 text-[var(--accent-dark)]">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--accent)]/15 text-[var(--label)]">
                                     <Icon className="h-4 w-4" aria-hidden="true" />
                                 </span>
                                 <span className="min-w-0 flex-1 break-words text-[10px] font-semibold leading-tight sm:text-xs">{label}</span>
@@ -155,7 +155,7 @@ export const MobileMenu = ({ isOpen, onClose }) => {
                                 onClick={onClose}
                                 className="group flex min-h-[40px] min-w-0 flex-row items-center justify-center gap-1 rounded-lg border border-[var(--border)]/20 bg-[var(--accent)]/10 px-1 py-1.5 text-center transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                             >
-                                <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-dark)]" aria-hidden="true" />
+                                <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--label)]" aria-hidden="true" />
                                 <span className="text-[9px] font-bold">{label}</span>
                             </a>
                         ))}

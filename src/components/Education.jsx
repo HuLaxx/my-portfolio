@@ -29,7 +29,7 @@ export const Education = ({ resume }) => {
                             );
 
                             const CardContent = (
-                                <div className={`relative h-full min-h-[260px] sm:min-h-[300px] md:min-h-[320px] p-5 sm:p-8 rounded-2xl sm:rounded-3xl transition-all duration-700 hover:shadow-2xl overflow-hidden bg-[var(--card)]/30 backdrop-blur-sm border border-[var(--border)] hover:bg-[var(--card-hover-tint)] hover:border-[var(--accent)] hover:translate-y-[-4px] ${study.slug ? "cursor-pointer" : ""}`}>
+                                <div className={`relative h-full min-h-[260px] sm:min-h-[300px] md:min-h-[320px] p-5 sm:p-8 rounded-2xl sm:rounded-3xl transition-all duration-700 hover:shadow-2xl overflow-hidden reading-glass border border-[var(--border)] hover:bg-[var(--card-hover-tint)] hover:border-[var(--accent)] hover:translate-y-[-4px] ${study.slug ? "cursor-pointer" : ""}`}>
 
                                     {/* Hover Gradient Overlay - Fade in/out */}
                                     <div
@@ -41,7 +41,7 @@ export const Education = ({ resume }) => {
 
                                         {/* Top Row: Year & Institution */}
                                         <div className="flex flex-col gap-1 sm:gap-2">
-                                            <span className="font-mono text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-[var(--accent-dark)] opacity-80 group-hover:text-[var(--text-hover)] transition-colors duration-500">
+                                            <span className="font-mono text-sm sm:text-base font-bold uppercase tracking-[0.22em] text-[var(--label)] group-hover:text-[var(--text-hover)] transition-colors duration-500">
                                                 {study.year}
                                             </span>
                                             <h3 className="display-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--text-hover)] transition-colors duration-500">
@@ -55,7 +55,7 @@ export const Education = ({ resume }) => {
                                         {/* Bottom Row: Dissertation & Highlights */}
                                         <div className="space-y-4">
                                             <div>
-                                                <span className="text-sm font-bold uppercase tracking-wider text-[var(--accent)] mb-2 block group-hover:text-[var(--text-hover)] transition-colors duration-500 flex items-center gap-2">
+                                                <span className="text-sm font-bold uppercase tracking-wider text-[var(--label)] mb-2 block group-hover:text-[var(--text-hover)] transition-colors duration-500 flex items-center gap-2">
                                                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
                                                     Dissertation Project
                                                 </span>
@@ -65,7 +65,7 @@ export const Education = ({ resume }) => {
                                             </div>
 
                                             <div>
-                                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)] mb-2 block group-hover:text-[var(--text-hover)] transition-colors duration-500">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--label)] mb-2 block group-hover:text-[var(--text-hover)] transition-colors duration-500">
                                                     Course Highlights
                                                 </span>
                                                 <div className="flex flex-wrap gap-2">

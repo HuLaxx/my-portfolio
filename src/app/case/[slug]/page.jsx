@@ -80,7 +80,7 @@ export default async function CasePage({ params }) {
                     key={`${item}-${idx}`}
                     className={`rounded-full px-3 py-2 border ${(study.role || []).includes(item)
                         ? "bg-[var(--card)] border-[var(--border)]"
-                        : "bg-[var(--accent)]/10 text-[var(--accent)] border-[var(--accent)]/20"
+                        : "bg-[var(--accent)]/10 text-[var(--label)] border-[var(--accent)]/20"
                       }`}
                   >
                     {item}

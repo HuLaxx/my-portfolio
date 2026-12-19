@@ -20,8 +20,8 @@ const groups = [
 export const Skills = () => (
   <section id="skills" aria-labelledby="skills-heading" className="relative z-10 py-10 md:py-12">
     <div className="mx-auto w-[98%] md:w-full md:max-w-6xl px-4 sm:px-6 xl:px-12">
-      <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)]/30 p-6 sm:p-10">
-        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--accent)]">Engineering toolkit</p>
+      <div className="rounded-3xl reading-glass border border-[var(--border)] p-6 sm:p-10">
+        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--label)]">Engineering toolkit</p>
         <h2 id="skills-heading" className="mb-5 display-heading text-3xl sm:text-4xl font-semibold text-[var(--foreground)]">Core skills</h2>
         <p className="mb-8 max-w-3xl text-sm sm:text-base leading-relaxed text-[var(--muted)]">Professional experience and independent project tools are shown together; individual case studies distinguish deployed, local-only and experimental integrations.</p>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

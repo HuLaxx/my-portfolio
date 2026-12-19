@@ -63,7 +63,7 @@ export default async function EducationPage({ params }) {
             </Link>
 
             <div className="flex flex-col gap-4">
-              <span className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+              <span className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-[var(--label)]">
                 {study.year}
               </span>
               <h1 className="display-heading text-[clamp(2.4rem,9vw,3.75rem)] md:text-[clamp(3.5rem,5.6vw,6rem)] 2xl:text-9xl break-words font-bold text-[var(--foreground)] tracking-tighter">
@@ -81,7 +81,7 @@ export default async function EducationPage({ params }) {
           <RevealOnScroll delay={100}>
             <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 md:p-8 xl:p-10 backdrop-blur-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 p-32 bg-[var(--accent)]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-              <p className="font-mono text-sm uppercase tracking-[0.25em] text-[var(--accent)] mb-6 flex items-center gap-3">
+              <p className="font-mono text-sm uppercase tracking-[0.25em] text-[var(--label)] mb-6 flex items-center gap-3">
                 <span className="h-[1px] w-8 bg-[var(--accent)]"></span>
                 Dissertation Focus
               </p>
@@ -140,7 +140,7 @@ export default async function EducationPage({ params }) {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {study.tools.map((tool) => (
-                        <span key={tool} className="rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 px-3 py-1 text-xs font-bold tracking-wider uppercase">
+                        <span key={tool} className="rounded-full bg-[var(--accent)]/10 text-[var(--label)] border border-[var(--accent)]/20 px-3 py-1 text-xs font-bold tracking-wider uppercase">
                           {tool}
                         </span>
                       ))}
