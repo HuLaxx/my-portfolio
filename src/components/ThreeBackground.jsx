@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import * as THREE from "three";
 import { useSeason } from "./SeasonContext";
 
@@ -99,6 +100,16 @@ class SimplexNoise {
 export const ThreeBackground = () => {
   const mountRef = useRef(null);
   const { season } = useSeason();
+  const pathname = usePathname();
+  // Only the home page opens with the crystal centre stage; detail pages start
+  // reading straight away, so the crystal waits in the margin there.
+  const isHomeRef = useRef(pathname === "/");
+  const updateReadRef = useRef(null);
+
+  useEffect(() => {
+    isHomeRef.current = pathname === "/";
+    updateReadRef.current?.();
+  }, [pathname]);
 
   // Refs to store objects for updates
   const rendererRef = useRef(null);
@@ -388,13 +399,22 @@ export const ThreeBackground = () => {
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 25);
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-      stencil: false,
-      depth: true
-    });
+    // Some visitors have WebGL switched off (corporate laptops, remote desktops,
+    // hardware acceleration disabled). The 3D layer is decoration, so fall back
+    // to the CSS/canvas gradient instead of taking the whole page down.
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: false,
+        powerPreference: "high-performance",
+        stencil: false,
+        depth: true
+      });
+    } catch (err) {
+      console.warn("ThreeBackground: WebGL unavailable, showing the 2D background only.", err);
+      return undefined;
+    }
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -470,7 +490,11 @@ export const ThreeBackground = () => {
     materialRef.current = material;
 
     const mesh = new THREE.Mesh(geometry, material);
-    scene.add(mesh);
+    // The crystal and its dust live on a "stage" so the whole sculpture can glide
+    // into the right-hand margin once the visitor starts reading.
+    const stage = new THREE.Group();
+    scene.add(stage);
+    stage.add(mesh);
 
     // --- "Stardust" System (Exploding Particles) ---
     const dustGeometry = new THREE.BufferGeometry();
@@ -582,7 +606,7 @@ export const ThreeBackground = () => {
     });
 
     const dustPoints = new THREE.Points(dustGeometry, dustShaderMaterial);
-    scene.add(dustPoints);
+    stage.add(dustPoints);
 
 
     // --- Ambient Background Particles (Floating dots) ---
@@ -728,6 +752,10 @@ export const ThreeBackground = () => {
     let mouseX = 0;
     let mouseY = 0;
     let scrollY = 0;
+    // 0 while the hero is on screen, 1 once the visitor is reading the sections below.
+    let readTarget = 0;
+    let read = 0;
+    let lastCanvasOpacity = 1;
 
     const onMouseMove = (e) => {
       mouseX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -737,15 +765,26 @@ export const ThreeBackground = () => {
     const onScroll = () => {
       const scrollableHeight = document.body.scrollHeight - window.innerHeight;
       scrollY = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+      if (!isHomeRef.current) {
+        readTarget = 1;
+        return;
+      }
+      const t = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.55), 0), 1);
+      readTarget = t * t * (3 - 2 * t); // smoothstep
     };
+    updateReadRef.current = onScroll;
 
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('scroll', onScroll);
-    window.addEventListener('resize', () => {
+    const onResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    onScroll();
+    read = readTarget; // a detail page loads with the crystal already aside
 
     const clock = new THREE.Clock();
     const currentProps = { ...targetPropsRef.current };
@@ -759,11 +798,11 @@ export const ThreeBackground = () => {
       faceRandomScales[i] = 0.5 + Math.random() * 1.0; // 0.5 to 1.5
     }
 
+    let rafId = 0;
     const animate = () => {
       const time = clock.getElapsedTime();
       const delta = 0.02;
       frameCount++;
-      if (frameCount % 100 === 0) console.log("ThreeBackground: Animate running", frameCount);
 
       // --- Smooth Transition Logic ---
       const target = targetPropsRef.current;
@@ -1094,13 +1133,44 @@ export const ThreeBackground = () => {
         dustPoints.rotation.z += scrollProgress * 0.002;
       }
 
+      // --- Step aside for reading ---
+      // In the hero the crystal is centre stage. As soon as the visitor scrolls into
+      // the content, it glides into the right margin (desktop) or peeks in from the
+      // edge (phones/tablets) so it never sits behind a line of text.
+      read = prefersReducedMotion ? readTarget : read + (readTarget - read) * 0.06;
+      const halfHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const halfWidth = halfHeight * camera.aspect;
+      const wide = window.innerWidth >= 1024;
+      // Below xl the hero stacks: name + portrait on top, summary underneath.
+      // There the crystal starts higher, behind the name and portrait, so the
+      // summary paragraph isn't printed over its rim and highlight.
+      const heroStacked = window.innerWidth < 1280;
+      const heroY = heroStacked ? halfHeight * 0.5 : 0;
+      // Detail pages use wider two-column layouts, so the crystal sits further out.
+      const asideX = wide ? halfWidth * (isHomeRef.current ? 0.8 : 0.92) : halfWidth * 1.08;
+      // Phones/tablets: glide straight out to the upper-right edge rather than
+      // diagonally down through the summary text.
+      const asideY = wide ? -halfHeight * 0.08 : halfHeight * 0.45;
+      stage.position.x = asideX * read;
+      stage.position.y = heroY + (asideY - heroY) * read;
+      stage.scale.setScalar(1 - read * (wide ? 0.18 : 0.1));
+
+      // Background specks dim a little while reading; the hero keeps full strength.
+      const canvasOpacity = Math.round((1 - read * 0.3) * 100) / 100;
+      if (canvasOpacity !== lastCanvasOpacity) {
+        renderer.domElement.style.opacity = String(canvasOpacity);
+        lastCanvasOpacity = canvasOpacity;
+      }
+
       renderer.render(scene, camera);
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     };
 
     animate();
 
     return () => {
+      cancelAnimationFrame(rafId);
+      updateReadRef.current = null;
       renderer.dispose();
       geometry.dispose();
       material.dispose();
@@ -1111,6 +1181,7 @@ export const ThreeBackground = () => {
       if (mount) mount.innerHTML = '';
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
