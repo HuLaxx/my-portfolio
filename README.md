@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://portfolio.hulax.uk/studio" title="Read the making-of journal">
+<a href="https://portfolio.hulax.uk/" title="Open the portfolio">
   <img src="public/studio/studio-contact-sheet.svg" width="100%" alt="HuLaX Studio — original animated editorial contact sheet with four design studies: type, motion, content and AI responses" />
 </a>
 
@@ -10,7 +10,7 @@
 
 The source behind [**Rahul Khanke's portfolio**](https://portfolio.hulax.uk/): interactive work, visual experiments, documented engineering decisions and four distinct project worlds.
 
-**[Open the portfolio](https://portfolio.hulax.uk/)** · **[Explore the Making Of](https://portfolio.hulax.uk/studio)** · **[Visit the Project Constellation](https://portfolio.hulax.uk/constellation)**
+**[Open the portfolio](https://portfolio.hulax.uk/)** · **[Read a case study](https://portfolio.hulax.uk/case/fleetflow)** · **[Browse the source](src/components)**
 
 <sub>The artwork is a bespoke conceptual design contact sheet—not an actual browser screenshot or a performance measurement.</sub>
 
@@ -28,20 +28,26 @@ It connects **data science, AI engineering and creative frontend work** without 
 
 This portfolio belongs to **Rahul Khanke**, an MSc Data Science graduate of the **University of Glasgow (2025)**, with a software engineering background. It is both a personal portfolio and a place to experiment with interactive storytelling.
 
-## Plate 01 / The making-of journal
+## Plate 01 / How the site is put together
 
-**[Enter the studio →](https://portfolio.hulax.uk/studio)**
+Four studies of the site, each linked to the **actual implementation files**:
 
-The studio is a dedicated, responsive editorial page exploring how the site fits together. Its four annotated studies link to **actual implementation files**:
-
-| Studio note | What it investigates | Source |
+| Study | What it covers | Source |
 | :--- | :--- | :--- |
-| **01 / The stage** | Design, animation, season changes and Three.js depth | [ThreeBackground.jsx](src/components/ThreeBackground.jsx) · [RevealOnScroll.jsx](src/components/RevealOnScroll.jsx) |
+| **01 / The stage** | Season themes, Three.js depth and a crystal that steps into the margin once you start reading | [ThreeBackground.jsx](src/components/ThreeBackground.jsx) · [RevealOnScroll.jsx](src/components/RevealOnScroll.jsx) |
 | **02 / The stories** | Curated projects, fallback data and optional Sanity content | [content-service.js](src/lib/cms/content-service.js) · [fallbackContent.js](src/data/fallbackContent.js) |
 | **03 / The voice** | Model-assisted portfolio Q&A and provider fallbacks | [chat API route](src/app/api/chat/route.js) · [AIChatWidget.jsx](src/components/AIChatWidget.jsx) |
-| **04 / The feedback loop** | Public GitHub metadata and Vercel instrumentation | [constellation route](src/app/constellation/page.jsx) · [root layout](src/app/layout.js) |
+| **04 / The feedback loop** | Vercel Analytics and Speed Insights instrumentation | [root layout](src/app/layout.js) |
 
-The studio itself is implemented in [the Studio page](src/app/studio/page.jsx), with [responsive editorial styling](src/app/studio/studio.module.css).
+### Reading comes first
+
+The 3D crystal is the centrepiece of the hero, but text never has to compete with it:
+
+- Once you scroll past the hero, the crystal glides into the right-hand margin (on phones it peeks in from the edge), and detail pages open with it already there.
+- Cards are frosted glass, so the crystal shows through as a soft glow rather than hard edges behind the letters.
+- Sections rise in once and then stay put; nothing fades or blurs out while you read or scroll back.
+- If WebGL is unavailable, the page keeps its animated 2D background instead of failing to load.
+- With reduced motion turned on, smooth scrolling and entrance animations are switched off.
 
 ## Plate 02 / The layers beneath the experience
 
@@ -58,7 +64,6 @@ The studio itself is implemented in [the Studio page](src/app/studio/page.jsx), 
 - **Presentation:** Next.js 16 / React 19, Framer Motion, Three.js, a season-aware theme system and interactive visual components.
 - **Content:** curated project/case-study records with an **optional Sanity CMS** path and checked-in fallbacks.
 - **AI:** an API route that attempts a configured **Groq** model with a **Gemini fallback** if available. The model answers from curated context; a vector-database retrieval pipeline is **not established by this route**.
-- **Project signals:** the constellation can fetch public GitHub repository metadata, caching results when available; repository links remain usable without the signal.
 - **Instrumentation:** the layout includes Vercel Analytics and Speed Insights components; this is not a claim about a measured Lighthouse score.
 
 For the actual integration logic, start with [layout.js](src/app/layout.js), [content-service.js](src/lib/cms/content-service.js) and [api/chat/route.js](src/app/api/chat/route.js).
@@ -108,7 +113,7 @@ A music-library product study: portable tracklists, reviewed records and clear c
 </tr>
 </table>
 
-The [**Project Constellation**](https://portfolio.hulax.uk/constellation) connects these projects by **shared engineering disciplines**, not invented runtime dependencies.
+A map of how these projects share engineering disciplines lives on [my GitHub profile](https://github.com/HuLaxx).
 
 ## Open the studio locally
 
@@ -123,7 +128,7 @@ npm run dev
 
 Open [**http://localhost:3000**](http://localhost:3000).
 
-Useful routes: [Home](http://localhost:3000) · [Making Of](http://localhost:3000/studio) · [Project Constellation](http://localhost:3000/constellation) · project case studies at \`/case/<slug>\`.
+Useful routes: [Home](http://localhost:3000) · project case studies at \`/case/<slug>\` · roles at \`/role/<slug>\` · employers at \`/company/<slug>\` · degrees at \`/education/<slug>\`.
 
 ### Optional integrations
 
@@ -131,7 +136,6 @@ Useful routes: [Home](http://localhost:3000) · [Making Of](http://localhost:300
 | :--- | :--- | :--- |
 | **Sanity CMS** | Sanity project, dataset and relevant environment variables | Checked-in fallback content is used |
 | **AI chat** | \`GROQ_API_KEY\`; optional \`GOOGLE_GENERATIVE_AI_API_KEY\` for failed-Groq fallback | API chat reports a configuration error |
-| **GitHub constellation signals** | Access to public GitHub repo metadata API | Project navigation still works, but freshness/language signals may be unavailable |
 | **Vercel Analytics** | A correctly configured deployment for observable data | Package presence alone does not establish tracked analytics |
 
 **Data/privacy boundary:** chat questions may be sent to the configured external AI provider. Do not send secrets or private documents to the demo chat.
@@ -148,8 +152,8 @@ These commands are provided for reproduction. **Current lint/build status has no
 ## Ongoing studio notes
 
 - [x] Build original contact-sheet and source-backed architecture artwork.
-- [x] Add a dedicated responsive [Making Of studio page](src/app/studio/page.jsx).
-- [x] Expose a link to the journal from the main Projects section.
+- [x] Retire the separate Making Of and constellation pages to keep the site focused.
+- [x] Move the 3D crystal out of the reading line and make cards readable over it.
 - [x] Remove outdated biography, stack and profile-link references from this README.
 - [x] Clearly distinguish configured services from guaranteed live behaviour.
 - [ ] Test the current production build, browser accessibility and mobile layout.
